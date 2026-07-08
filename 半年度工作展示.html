@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025半年度工作展示</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+@keyframes floatR{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-15px) rotate(-5deg)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:0.4}50%{opacity:0.8}}
+@keyframes rippleOut{to{transform:scale(4);opacity:0}}
+@keyframes countUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes drawLine{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes morphBlob{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes typewriter{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+@keyframes progressFill{from{width:0}to{width:var(--target-width)}}
+@keyframes orbit{from{transform:rotate(0deg) translateX(120px) rotate(0deg)}to{transform:rotate(360deg) translateX(120px) rotate(-360deg)}}
+
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#0a0e27;color:#e2e8f0;overflow-x:hidden;min-height:100vh;position:relative}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#0a0e27}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#667eea,#764ba2);border-radius:3px}
+
+/* Watermark */
+.watermark{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;opacity:0.03}
+.watermark-inner{position:absolute;top:-50%;left:-50%;width:200%;height:200%;transform:rotate(-25deg);background:repeating-linear-gradient(45deg,transparent,transparent 120px,rgba(255,255,255,0.5) 120px,rgba(255,255,255,0.5) 121px);background-size:200px 200px}
+.watermark-text{position:absolute;width:100%;height:100%;display:flex;flex-wrap:wrap;gap:0;font-size:14px;color:rgba(255,255,255,0.8);transform:rotate(-25deg);top:-50%;left:-50%}
+.watermark-text span{display:inline-block;width:200px;height:100px;line-height:100px;text-align:center}
+
+/* Canvas */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* Background blobs */
+.bg-blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:0.15;z-index:0;pointer-events:none}
+.bg-blob-1{width:500px;height:500px;background:linear-gradient(135deg,#667eea,#764ba2);top:-100px;right:-100px;animation:morphBlob 15s ease-in-out infinite}
+.bg-blob-2{width:400px;height:400px;background:linear-gradient(135deg,#f093fb,#f5576c);bottom:-100px;left:-100px;animation:morphBlob 12s ease-in-out infinite reverse}
+.bg-blob-3{width:350px;height:350px;background:linear-gradient(135deg,#4facfe,#00f2fe);top:40%;left:30%;animation:morphBlob 18s ease-in-out infinite}
+
+/* Ripple effect */
+.ripple{position:fixed;border-radius:50%;background:rgba(102,126,234,0.3);pointer-events:none;animation:rippleOut 0.6s ease-out forwards;z-index:9998}
+
+/* Landing page */
+#landing{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;transition:opacity 0.6s,transform 0.6s}
+#landing.hidden{opacity:0;transform:scale(0.95);pointer-events:none;position:absolute}
+
+.header-section{text-align:center;margin-bottom:70px;animation:fadeUp 1s ease-out}
+.year-badge{display:inline-block;padding:8px 24px;border-radius:30px;background:linear-gradient(135deg,rgba(102,126,234,0.2),rgba(118,75,162,0.2));border:1px solid rgba(102,126,234,0.3);font-size:14px;color:#a5b4fc;letter-spacing:3px;margin-bottom:24px;backdrop-filter:blur(10px)}
+.main-title{font-size:56px;font-weight:800;line-height:1.2;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,#a5b4fc 50%,#c084fc 100%);background-size:200% 200%;animation:gradientShift 5s ease infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub-title{font-size:18px;color:#94a3b8;letter-spacing:1px;max-width:600px;margin:0 auto;line-height:1.8}
+.sub-title em{font-style:normal;color:#c084fc}
+
+/* Cards grid */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1200px;width:100%;padding:0 20px}
+.card{position:relative;border-radius:24px;overflow:hidden;cursor:pointer;transition:all 0.5s cubic-bezier(0.23,1,0.32,1);animation:fadeUp 0.8s ease-out backwards}
+.card:nth-child(1){animation-delay:0.2s}
+.card:nth-child(2){animation-delay:0.4s}
+.card:nth-child(3){animation-delay:0.6s}
+.card::before{content:'';position:absolute;inset:0;border-radius:24px;padding:1.5px;background:linear-gradient(135deg,rgba(255,255,255,0.2),rgba(255,255,255,0.05));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2}
+.card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 30px 60px -15px rgba(0,0,0,0.5)}
+.card-bg{position:absolute;inset:0;z-index:0}
+.card:nth-child(1) .card-bg{background:linear-gradient(135deg,#1a1040 0%,#2d1b69 40%,#1e3a5f 100%)}
+.card:nth-child(2) .card-bg{background:linear-gradient(135deg,#0f2027 0%,#203a43 40%,#2c5364 100%)}
+.card:nth-child(3) .card-bg{background:linear-gradient(135deg,#1a0a2e 0%,#3d1f5c 40%,#16213e 100%)}
+.card-content{position:relative;z-index:1;padding:40px 32px;display:flex;flex-direction:column;height:100%;min-height:380px}
+.card-icon{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:28px;position:relative;overflow:hidden}
+.card:nth-child(1) .card-icon{background:linear-gradient(135deg,#667eea,#764ba2)}
+.card:nth-child(2) .card-icon{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.card:nth-child(3) .card-icon{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.card-icon::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);border-radius:18px}
+.card-num{font-size:80px;font-weight:900;position:absolute;top:20px;right:24px;opacity:0.06;line-height:1;font-family:Georgia,serif}
+.card-title{font-size:28px;font-weight:700;margin-bottom:12px;color:#fff}
+.card-subtitle{font-size:14px;color:#94a3b8;margin-bottom:24px;line-height:1.8;flex:1}
+.card-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.card-tag{padding:4px 12px;border-radius:20px;font-size:12px;background:rgba(255,255,255,0.08);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1)}
+.card-enter{display:flex;align-items:center;gap:8px;font-size:14px;color:#a5b4fc;transition:all 0.3s}
+.card:hover .card-enter{color:#c084fc;gap:14px}
+.card-enter svg{transition:transform 0.3s}
+.card:hover .card-enter svg{transform:translateX(4px)}
+
+/* Floating decorations on cards */
+.card-deco{position:absolute;border-radius:50%;opacity:0.1;z-index:0}
+.card:nth-child(1) .card-deco{width:150px;height:150px;background:radial-gradient(circle,#667eea,transparent);bottom:-30px;right:-30px;animation:float 6s ease-in-out infinite}
+.card:nth-child(2) .card-deco{width:120px;height:120px;background:radial-gradient(circle,#4facfe,transparent);top:-20px;right:-20px;animation:floatR 5s ease-in-out infinite}
+.card:nth-child(3) .card-deco{width:140px;height:140px;background:radial-gradient(circle,#f093fb,transparent);bottom:-20px;left:-20px;animation:float 7s ease-in-out infinite}
+
+/* Detail pages */
+.detail-page{position:relative;z-index:1;min-height:100vh;padding:40px;opacity:0;transform:translateY(30px);transition:all 0.6s cubic-bezier(0.23,1,0.32,1);display:none}
+.detail-page.active{display:block;opacity:1;transform:translateY(0)}
+
+.back-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#a5b4fc;font-size:14px;cursor:pointer;transition:all 0.3s;backdrop-filter:blur(10px);margin-bottom:40px}
+.back-btn:hover{background:rgba(255,255,255,0.1);transform:translateX(-4px);gap:14px}
+
+.detail-hero{max-width:1100px;margin:0 auto 50px}
+.detail-hero-num{font-size:120px;font-weight:900;opacity:0.05;position:absolute;top:-30px;left:-10px;line-height:1;font-family:Georgia,serif}
+.detail-hero-badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:13px;letter-spacing:2px;margin-bottom:16px}
+.detail-hero h1{font-size:42px;font-weight:800;margin-bottom:12px;line-height:1.3}
+.detail-hero .hero-desc{font-size:16px;color:#94a3b8;line-height:1.8;max-width:700px}
+
+/* Page 1: Recruitment specific */
+.recruit-gradient{background:linear-gradient(135deg,rgba(102,126,234,0.15),rgba(118,75,162,0.08))}
+.recruit-badge{background:rgba(102,126,234,0.2);color:#a5b4fc;border:1px solid rgba(102,126,234,0.3)}
+
+/* Page 2: Window specific */
+.window-gradient{background:linear-gradient(135deg,rgba(79,172,254,0.15),rgba(0,242,254,0.08))}
+.window-badge{background:rgba(79,172,254,0.2);color:#7dd3fc;border:1px solid rgba(79,172,254,0.3)}
+
+/* Page 3: Special specific */
+.special-gradient{background:linear-gradient(135deg,rgba(240,147,251,0.15),rgba(245,87,108,0.08))}
+.special-badge{background:rgba(240,147,251,0.2);color:#f0abfc;border:1px solid rgba(240,147,251,0.3)}
+
+/* KPI Row */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;max-width:1100px;margin:0 auto 50px}
+.kpi-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px 24px;text-align:center;transition:all 0.4s;position:relative;overflow:hidden}
+.kpi-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-6px);border-color:rgba(255,255,255,0.15)}
+.kpi-card::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:60%;height:2px;border-radius:0 0 2px 2px}
+.kpi-card[data-color="purple"]::after{background:linear-gradient(90deg,#667eea,#764ba2)}
+.kpi-card[data-color="blue"]::after{background:linear-gradient(90deg,#4facfe,#00f2fe)}
+.kpi-card[data-color="pink"]::after{background:linear-gradient(90deg,#f093fb,#f5576c)}
+.kpi-card[data-color="green"]::after{background:linear-gradient(90deg,#43e97b,#38f9d7)}
+.kpi-card[data-color="orange"]::after{background:linear-gradient(90deg,#fa709a,#fee140)}
+.kpi-value{font-size:42px;font-weight:800;margin-bottom:6px;background:linear-gradient(135deg,#fff,#cbd5e1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.kpi-label{font-size:13px;color:#64748b;letter-spacing:1px}
+.kpi-sub{font-size:11px;color:#475569;margin-top:4px}
+
+/* Section blocks */
+.section-block{max-width:1100px;margin:0 auto 50px}
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-size:22px;font-weight:700}
+.section-title .dot{width:10px;height:10px;border-radius:50%}
+.section-title .dot.purple{background:linear-gradient(135deg,#667eea,#764ba2)}
+.section-title .dot.blue{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.section-title .dot.pink{background:linear-gradient(135deg,#f093fb,#f5576c)}
+
+/* Chart containers */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.chart-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:28px;position:relative;overflow:hidden;transition:all 0.4s}
+.chart-box:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12)}
+.chart-box h3{font-size:16px;font-weight:600;margin-bottom:20px;color:#cbd5e1}
+.chart-box.full{grid-column:1/-1}
+
+/* SVG Charts */
+.chart-svg{width:100%;overflow:visible}
+
+/* Donut chart */
+.donut-segment{transition:stroke-dashoffset 1.5s cubic-bezier(0.23,1,0.32,1);cursor:pointer}
+.donut-segment:hover{opacity:0.8;filter:brightness(1.3)}
+.donut-center-text{font-size:24px;font-weight:800;fill:#fff}
+.donut-center-sub{font-size:12px;fill:#94a3b8}
+
+/* Bar chart */
+.bar-rect{transition:width 1.2s cubic-bezier(0.23,1,0.32,1),opacity 0.3s;cursor:pointer}
+.bar-rect:hover{opacity:0.8;filter:brightness(1.2)}
+.bar-label{font-size:12px;fill:#94a3b8}
+.bar-value{font-size:12px;fill:#fff;font-weight:600;transition:opacity 0.5s}
+
+/* Funnel chart */
+.funnel-bar{transition:all 1s cubic-bezier(0.23,1,0.32,1);cursor:pointer}
+.funnel-bar:hover{filter:brightness(1.3)}
+.funnel-label{font-size:12px;fill:#cbd5e1}
+.funnel-value{font-size:13px;fill:#fff;font-weight:700}
+.funnel-pct{font-size:11px;fill:#64748b}
+
+/* Timeline */
+.timeline{position:relative;padding-left:36px}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,rgba(79,172,254,0.5),rgba(0,242,254,0.1))}
+.timeline-item{position:relative;margin-bottom:32px;animation:slideInLeft 0.6s ease-out backwards}
+.timeline-item:nth-child(2){animation-delay:0.2s}
+.timeline-item:nth-child(3){animation-delay:0.4s}
+.timeline-dot{position:absolute;left:-36px;top:4px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.timeline-dot.restruct{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.timeline-dot.resign{background:linear-gradient(135deg,#fa709a,#fee140)}
+.timeline-dot.maternity{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.timeline-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;transition:all 0.3s}
+.timeline-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.15);transform:translateX(6px)}
+.timeline-card h4{font-size:18px;font-weight:700;margin-bottom:8px}
+.timeline-card .tl-tag{display:inline-block;padding:3px 10px;border-radius:10px;font-size:11px;margin-bottom:12px}
+.timeline-card p{font-size:14px;color:#94a3b8;line-height:1.8}
+.timeline-card .highlight{color:#7dd3fc;font-weight:600}
+
+/* Progress rings */
+.progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.progress-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px;text-align:center;transition:all 0.4s}
+.progress-card:hover{background:rgba(255,255,255,0.06);transform:translateY(-4px)}
+.progress-ring-wrap{width:140px;height:140px;margin:0 auto 20px;position:relative}
+.progress-ring-wrap svg{transform:rotate(-90deg)}
+.progress-ring-bg{fill:none;stroke:rgba(255,255,255,0.06);stroke-width:8}
+.progress-ring-fg{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 2s cubic-bezier(0.23,1,0.32,1)}
+.progress-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.progress-ring-value{font-size:32px;font-weight:800;color:#fff}
+.progress-ring-label{font-size:11px;color:#64748b}
+.progress-card h4{font-size:17px;font-weight:700;margin-bottom:8px}
+.progress-card p{font-size:13px;color:#94a3b8;line-height:1.7}
+.progress-card .milestone-list{text-align:left;margin-top:14px}
+.progress-card .milestone{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#cbd5e1;margin-bottom:8px}
+.progress-card .milestone .check{color:#43e97b;font-weight:bold;flex-shrink:0}
+
+/* AI Insight */
+.ai-insight{max-width:1100px;margin:0 auto 50px;background:linear-gradient(135deg,rgba(102,126,234,0.08),rgba(240,147,251,0.08));border:1px solid rgba(102,126,234,0.15);border-radius:20px;padding:32px;position:relative;overflow:hidden}
+.ai-insight::before{content:'';position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(102,126,234,0.1),transparent);border-radius:50%}
+.ai-insight-header{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.ai-insight-header .ai-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.ai-insight-header h3{font-size:18px;font-weight:700;background:linear-gradient(135deg,#a5b4fc,#f0abfc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ai-insight p{font-size:14px;color:#94a3b8;line-height:2;margin-bottom:12px}
+.ai-insight .value-tag{display:inline-block;padding:3px 10px;border-radius:8px;background:rgba(102,126,234,0.15);color:#a5b4fc;font-size:12px;margin-right:6px;margin-bottom:6px}
+
+/* Personal reflection */
+.reflection{max-width:1100px;margin:0 auto 50px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px;position:relative}
+.reflection::before{content:'"';position:absolute;top:10px;left:24px;font-size:80px;color:rgba(255,255,255,0.05);font-family:Georgia,serif;line-height:1}
+.reflection h3{font-size:16px;font-weight:600;color:#94a3b8;margin-bottom:16px}
+.reflection p{font-size:15px;color:#cbd5e1;line-height:2;position:relative;z-index:1}
+
+/* Center badges */
+.center-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.center-badge{padding:8px 16px;border-radius:12px;font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;transition:all 0.3s}
+.center-badge:hover{background:rgba(102,126,234,0.15);border-color:rgba(102,126,234,0.3);transform:translateY(-2px)}
+
+/* Center cards */
+.center-card{cursor:default;transition:all 0.3s !important}
+.center-card:hover{transform:translateY(-6px) !important;background:rgba(255,255,255,0.08) !important;border-color:rgba(255,255,255,0.2) !important}
+
+/* Reason analysis */
+.reason-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+.reason-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;transition:all 0.3s}
+.reason-card:hover{background:rgba(255,255,255,0.07);transform:translateY(-3px)}
+.reason-card h5{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.reason-card p{font-size:13px;color:#94a3b8;line-height:1.8}
+
+/* Keyword tags for window page */
+.keyword-row{display:flex;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.keyword-pill{padding:10px 24px;border-radius:16px;font-size:16px;font-weight:700;cursor:default;transition:all 0.3s}
+.keyword-pill:hover{transform:translateY(-3px)}
+.keyword-pill.kw1{background:linear-gradient(135deg,rgba(79,172,254,0.2),rgba(0,242,254,0.1));color:#7dd3fc;border:1px solid rgba(79,172,254,0.3)}
+.keyword-pill.kw2{background:linear-gradient(135deg,rgba(250,112,154,0.2),rgba(254,225,64,0.1));color:#fda4af;border:1px solid rgba(250,112,154,0.3)}
+.keyword-pill.kw3{background:linear-gradient(135deg,rgba(240,147,251,0.2),rgba(245,87,108,0.1));color:#f0abfc;border:1px solid rgba(240,147,251,0.3)}
+
+/* Tab switcher for detail sub-sections */
+.tab-row{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.tab-btn{padding:8px 20px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#94a3b8;cursor:pointer;transition:all 0.3s}
+.tab-btn.active{background:rgba(102,126,234,0.2);color:#a5b4fc;border-color:rgba(102,126,234,0.4)}
+.tab-btn:hover{background:rgba(255,255,255,0.08)}
+.tab-content{display:none;animation:fadeIn 0.4s ease}
+.tab-content.active{display:block}
+
+/* Responsive */
+@media(max-width:900px){
+.cards-grid{grid-template-columns:1fr;max-width:480px}
+.main-title{font-size:36px}
+.chart-grid{grid-template-columns:1fr}
+.progress-grid{grid-template-columns:1fr}
+.kpi-row{grid-template-columns:repeat(2,1fr)}
+.detail-page{padding:20px}
+.reason-cards{grid-template-columns:1fr}
+}
+
+/* Footer */
+.footer{text-align:center;padding:40px;color:#475569;font-size:12px;position:relative;z-index:1}
+.footer span{color:#64748b}
+
+/* Orbit decoration */
+.orbit-wrap{position:absolute;width:300px;height:300px;top:50%;right:-80px;transform:translateY(-50%);pointer-events:none;opacity:0.1}
+.orbit-ring{position:absolute;inset:0;border:1px solid rgba(255,255,255,0.15);border-radius:50%}
+.orbit-dot{position:absolute;width:8px;height:8px;border-radius:50%;top:50%;left:50%;margin:-4px;animation:orbit 8s linear infinite}
+.orbit-dot:nth-child(2){animation-duration:12s;width:6px;height:6px;background:#667eea}
+.orbit-dot:nth-child(3){animation-duration:16s;width:5px;height:5px;background:#4facfe}
+
+/* Animated counter class */
+.counter-animated{display:inline-block}
+
+/* Shimmer loading effect for chart boxes */
+.shimmer{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.03) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;animation:shimmer 2s infinite}
+</style>
+</head>
+<body>
+
+<!-- Watermark -->
+<div class="watermark"><div class="watermark-inner"></div></div>
+
+<!-- Particles canvas -->
+<canvas id="particles"></canvas>
+
+<!-- Background blobs -->
+<div class="bg-blob bg-blob-1"></div>
+<div class="bg-blob bg-blob-2"></div>
+<div class="bg-blob bg-blob-3"></div>
+
+<!-- ============ LANDING PAGE ============ -->
+<div id="landing">
+  <div class="header-section">
+    <div class="year-badge">2026 · FIRST HALF</div>
+    <h1 class="main-title">半年度工作展示</h1>
+    <p class="sub-title">横跨<em>招聘·窗口·专项</em>三大领域，以数据驱动与价值创造为核心，全面回顾上半年工作成果</p>
+  </div>
+  <div class="cards-grid">
+    <!-- Card 1: Recruitment -->
+    <div class="card" onclick="showDetail('page-recruit')">
+      <div class="card-bg"></div>
+      <div class="card-deco"></div>
+      <div class="card-content">
+        <div class="card-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="card-num">01</div>
+        <h2 class="card-title">招聘工作</h2>
+        <p class="card-subtitle">业务覆盖广、岗位类型杂<br>在磕磕绊绊里把该到的人招到了</p>
+        <div class="card-tags">
+          <span class="card-tag">6个中心</span>
+          <span class="card-tag">入职5人</span>
+          <span class="card-tag">高级人才2人</span>
+        </div>
+        <div class="card-enter">
+          查看详情
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2: Window HR -->
+    <div class="card" onclick="showDetail('page-window')">
+      <div class="card-bg"></div>
+      <div class="card-deco"></div>
+      <div class="card-content">
+        <div class="card-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="card-num">02</div>
+        <h2 class="card-title">窗口工作</h2>
+        <p class="card-subtitle">在组织的流动中<br>做那个稳定的接口</p>
+        <div class="card-tags">
+          <span class="card-tag">组织重组</span>
+          <span class="card-tag">危机应对</span>
+          <span class="card-tag">产假衔接</span>
+        </div>
+        <div class="card-enter">
+          查看详情
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3: Special Projects -->
+    <div class="card" onclick="showDetail('page-special')">
+      <div class="card-bg"></div>
+      <div class="card-deco"></div>
+      <div class="card-content">
+        <div class="card-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="card-num">03</div>
+        <h2 class="card-title">专项工作</h2>
+        <p class="card-subtitle">做了一件"提效"的事<br>正在研究一件"提智"的事</p>
+        <div class="card-tags">
+          <span class="card-tag">晋升线上化2.0</span>
+          <span class="card-tag">AI测评研究</span>
+        </div>
+        <div class="card-enter">
+          查看详情
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DETAIL PAGE 1: RECRUITMENT ============ -->
+<div class="detail-page" id="page-recruit">
+  <button class="back-btn" onclick="goBack()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    返回首页
+  </button>
+
+  <div class="detail-hero recruit-gradient" style="border-radius:24px;padding:48px;position:relative;overflow:hidden">
+    <div class="detail-hero-num">01</div>
+    <div class="orbit-wrap"><div class="orbit-ring"></div><div class="orbit-dot" style="background:#667eea"></div><div class="orbit-dot"></div><div class="orbit-dot"></div></div>
+    <span class="detail-hero-badge recruit-badge">RECRUITMENT</span>
+    <h1 style="background:linear-gradient(135deg,#fff,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">招聘工作</h1>
+    <p class="hero-desc">承接6个中心的招聘工作，横跨国内营销、研发、海外三大领域。上半年累计推动12位候选人进入谈薪环节，最终实现5人入职，所有入职者均为统招本科及以上学历，有力支撑了关键业务条线的梯队厚度。</p>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-row" id="recruit-kpis">
+    <div class="kpi-card" data-color="purple"><div class="kpi-value" data-target="6">0</div><div class="kpi-label">承接中心数</div></div>
+    <div class="kpi-card" data-color="blue"><div class="kpi-value" data-target="12">0</div><div class="kpi-label">谈薪候选人</div></div>
+    <div class="kpi-card" data-color="green"><div class="kpi-value" data-target="5">0</div><div class="kpi-label">成功入职</div></div>
+    <div class="kpi-card" data-color="orange"><div class="kpi-value" data-target="4">0</div><div class="kpi-label">TDO人数</div></div>
+    <div class="kpi-card" data-color="pink"><div class="kpi-value" data-target="2">0</div><div class="kpi-label">高级人才</div></div>
+    <div class="kpi-card" data-color="purple"><div class="kpi-value" data-target="100" data-suffix="%">0</div><div class="kpi-label">本科占比</div></div>
+  </div>
+
+  <!-- Charts -->
+  <div class="section-block">
+    <div class="section-title"><span class="dot purple"></span>招聘数据一览</div>
+    <div class="chart-grid">
+      <!-- Pie Chart -->
+      <div class="chart-box">
+        <h3>招聘数据一览</h3>
+        <svg class="chart-svg" viewBox="0 0 400 300" id="pie-svg"></svg>
+      </div>
+      <!-- Donut: TDO reasons -->
+      <div class="chart-box">
+        <h3>TDO人员分布</h3>
+        <svg class="chart-svg" viewBox="0 0 400 260" id="tdo-donut-svg"></svg>
+      </div>
+      <!-- Horizontal bar: Business coverage -->
+      <div class="chart-box full">
+        <h3>业务版图覆盖</h3>
+        <div id="center-cards" style="padding:10px 0"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TDO Reason Analysis -->
+  <div class="section-block">
+    <div class="section-title"><span class="dot purple"></span>TDO原因深度分析</div>
+    <div class="reason-cards">
+      <div class="reason-card">
+        <h5><span style="font-size:20px">&#127758;</span> 外部市场"出海热"</h5>
+        <p>当前企业出海浪潮高涨，各行业对具备海外经验、语言能力和市场洞察的复合型人才需求井喷。候选人往往同时手握多个offer，市场呈现明显的"卖方市场"特征。海外人才很抢手，候选人手上基本都有好几个机会在对比。</p>
+      </div>
+      <div class="reason-card">
+        <h5><span style="font-size:20px">&#128736;</span> 岗位"杂" vs 候选人想"精"</h5>
+        <p>海外岗偏全能型，在部分候选人角度看会觉得"杂"。市面上有经验的人更想去大体系、分工细、能扎深做精的平台，担心杂活干久了自身竞争力掉队，宁可放弃。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Metrics Achievement -->
+  <div class="section-block">
+    <div class="section-title"><span class="dot purple"></span>核心指标达成</div>
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px">
+      <div style="display:flex;align-items:center;margin-bottom:24px" class="metric-row">
+        <div style="width:160px;font-size:14px;color:#94a3b8;flex-shrink:0">本科及以上学历占比</div>
+        <div style="flex:1;height:32px;background:rgba(255,255,255,0.05);border-radius:8px;overflow:hidden;margin:0 16px;position:relative">
+          <div class="metric-bar" style="width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,#4facfe,#00f2fe)" data-w="100%"></div>
+        </div>
+        <div style="width:160px;font-size:13px;color:#cbd5e1;text-align:right;flex-shrink:0">100% / 目标 ≥90%</div>
+      </div>
+      <div style="display:flex;align-items:center;margin-bottom:24px" class="metric-row">
+        <div style="width:160px;font-size:14px;color:#94a3b8;flex-shrink:0">高级人才占比</div>
+        <div style="flex:1;height:32px;background:rgba(255,255,255,0.05);border-radius:8px;overflow:hidden;margin:0 16px;position:relative">
+          <div class="metric-bar" style="width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,#4facfe,#00f2fe)" data-w="40%"></div>
+        </div>
+        <div style="width:160px;font-size:13px;color:#cbd5e1;text-align:right;flex-shrink:0">40% / 目标 ≥40%</div>
+      </div>
+      <div style="display:flex;align-items:center" class="metric-row">
+        <div style="width:160px;font-size:14px;color:#94a3b8;flex-shrink:0">招聘闪离率</div>
+        <div style="flex:1;height:32px;background:rgba(255,255,255,0.05);border-radius:8px;overflow:hidden;margin:0 16px;position:relative">
+          <div class="metric-bar" style="width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,#fa709a,#fee140)" data-w="20%"></div>
+        </div>
+        <div style="width:160px;font-size:13px;color:#cbd5e1;text-align:right;flex-shrink:0">20% / 目标 ≤3%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personal reflection -->
+  <div class="reflection">
+    <h3>上半年的我</h3>
+    <p>上半年在招聘上摔的跟头不少，被"渣"也不是一两回了。但也得承认，市场就是这样，如何让候选人在众多诱惑中 pick 我们，这个是要更进一步的功课。现在看人，多了一层直觉，也多了一份思考。</p>
+  </div>
+</div>
+
+<!-- ============ DETAIL PAGE 2: WINDOW HR ============ -->
+<div class="detail-page" id="page-window">
+  <button class="back-btn" onclick="goBack()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    返回首页
+  </button>
+
+  <div class="detail-hero window-gradient" style="border-radius:24px;padding:48px;position:relative;overflow:hidden">
+    <div class="detail-hero-num">02</div>
+    <span class="detail-hero-badge window-badge">HR WINDOW</span>
+    <h1 style="background:linear-gradient(135deg,#fff,#7dd3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">窗口工作</h1>
+    <p class="hero-desc">上半年，作为窗口HR，平稳承接了组织架构调整、关键人才离职及负责人休假等多重变动，不仅确保了业务不断线，更将"变化"转化为深入理解业务的契机。</p>
+  </div>
+
+  <!-- Keywords -->
+  <div class="section-block">
+    <div class="keyword-row">
+      <div class="keyword-pill kw1">&#128260; 重组</div>
+      <div class="keyword-pill kw2">&#128694; 离职</div>
+      <div class="keyword-pill kw3">&#128118; 产假</div>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-row">
+    <div class="kpi-card" data-color="blue"><div class="kpi-value" data-target="12">0</div><div class="kpi-label">专项访谈人数</div></div>
+    <div class="kpi-card" data-color="green"><div class="kpi-value" data-target="0" data-suffix="%">0</div><div class="kpi-label">试用期离职率</div></div>
+    <div class="kpi-card" data-color="orange"><div class="kpi-value" data-target="3">0</div><div class="kpi-label">重大变动事件</div></div>
+    <div class="kpi-card" data-color="pink"><div class="kpi-value" data-target="0">0</div><div class="kpi-label">投诉/事故</div></div>
+    <div class="kpi-card" data-color="orange"><div class="kpi-value" data-target="11" data-suffix="%">0</div><div class="kpi-label">绩优离职率（应≤7%）</div></div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="section-block">
+    <div class="section-title"><span class="dot blue"></span>组织变动时间线</div>
+    <div class="chart-grid">
+      <div class="chart-box full">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot restruct">&#128260;</div>
+            <div class="timeline-card">
+              <span class="tl-tag" style="background:rgba(79,172,254,0.15);color:#7dd3fc">组织架构调整</span>
+              <h4>部门重组融合 · 全球市场中心整合</h4>
+              <p>作为转出方HR，<span class="highlight">主动向前一步</span>，支持承接窗口HR的工作，将团队状况及人选信息完整同步给承接方，确保过渡期内交接不断线、人员无遗漏，支持了团队融合的平稳推进。</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot resign">&#9888;</div>
+            <div class="timeline-card">
+              <span class="tl-tag" style="background:rgba(250,112,154,0.15);color:#fda4af">突发危机应对</span>
+              <h4>中国区中心负责人突然离职</h4>
+              <p>面对核心管理者的突然离开，迅速做了两件事：<br><span class="highlight">&#9312; 团队维稳</span> — 开展内部专项沟通，从团队整体到关键个体，共计访谈<span class="highlight">12人</span>，逐层摸排并传递稳定信号，输出同频沟通邮件；<br><span class="highlight">&#9313; 业务加深</span> — 借此契机与业务侧紧密协作，深入了解到此前未曾触及的业务状态，化被动为主动。</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot maternity">&#128118;</div>
+            <div class="timeline-card">
+              <span class="tl-tag" style="background:rgba(240,147,251,0.15);color:#f0abfc">管理衔接</span>
+              <h4>客户运维 & 线上业务中心负责人产假衔接</h4>
+              <p><span class="highlight">产假前</span>：与负责人确定代理人选，厘清决策边界，梳理人才梯队，识别风险点提前做好备份安排。<br><span class="highlight">产假中</span>：做代理人的后盾，与管理者保持沟通，了解困难帮协调资源，与休假负责人约定适度沟通节奏。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Business thinking -->
+  <div class="reflection">
+    <h3>业务思考</h3>
+    <p><b>提前识别风险，比事后救火更有价值。</b> 无论是负责人休假还是突发离职，冲击最大的往往不是决策本身，而是信息断档和管理真空。<br><br><b>对人的关注，要贯穿所有动作的始终。</b> 变动不可避免，但被尊重、被看见的体验，决定了团队是勉强熬过去，还是愿意继续一起往前走。<br><br><b>在业务低迷的情况下，如何降低绩优流失，保留好绩优人员，还是要做进一步的思考。</b></p>
+  </div>
+
+  <div class="reflection" style="margin-top:24px">
+    <h3>上半年的我</h3>
+    <p>变化往往也是窗口。它逼着我不只坐在HR的位置上，而是必须站到业务身边去，关注到个体，了解业务现状，看清他们真正需要什么。</p>
+  </div>
+</div>
+
+<!-- ============ DETAIL PAGE 3: SPECIAL PROJECTS ============ -->
+<div class="detail-page" id="page-special">
+  <button class="back-btn" onclick="goBack()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    返回首页
+  </button>
+
+  <div class="detail-hero special-gradient" style="border-radius:24px;padding:48px;position:relative;overflow:hidden">
+    <div class="detail-hero-num">03</div>
+    <span class="detail-hero-badge special-badge">SPECIAL PROJECTS</span>
+    <h1 style="background:linear-gradient(135deg,#fff,#f0abfc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">专项工作</h1>
+    <p class="hero-desc">做了一件"提效"的事，正在研究一件"提智"的事。专项工作和日常交付不一样，它需要一点"长期主义"的耐心。一个刚生根，一个还在播种，都是需要时间去看到更大的价值的。</p>
+  </div>
+
+  <!-- Progress Rings -->
+  <div class="section-block">
+    <div class="section-title"><span class="dot pink"></span>项目进度总览</div>
+    <div class="progress-grid">
+      <!-- Project 1: Promotion 2.0 -->
+      <div class="progress-card" id="proj1">
+        <div class="progress-ring-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle class="progress-ring-bg" cx="70" cy="70" r="60"/>
+            <circle class="progress-ring-fg" cx="70" cy="70" r="60" stroke="url(#grad-pink)" stroke-dasharray="377" stroke-dashoffset="377" data-target="0"/>
+          </svg>
+          <div class="progress-ring-text">
+            <div class="progress-ring-value" data-target="100">0%</div>
+            <div class="progress-ring-label">完成度</div>
+          </div>
+        </div>
+        <h4>非管理序列晋升线上化 2.0</h4>
+        <p>从头跟到尾的核心项目，让晋升流程从系统化走向更好用的系统</p>
+        <div class="milestone-list">
+          <div class="milestone"><span class="check">&#10003;</span> 系统梳理晋升全流程，输出需求文档</div>
+          <div class="milestone"><span class="check">&#10003;</span> 推动线上化2.0开发并成功验收上线</div>
+          <div class="milestone"><span class="check">&#10003;</span> 针对不同角色输出4份操作指引</div>
+          <div class="milestone"><span class="check">&#10003;</span> 流程标准化与效率提升效果显现</div>
+        </div>
+      </div>
+      <!-- Project 2: AI Assessment -->
+      <div class="progress-card" id="proj2">
+        <div class="progress-ring-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle class="progress-ring-bg" cx="70" cy="70" r="60"/>
+            <circle class="progress-ring-fg" cx="70" cy="70" r="60" stroke="url(#grad-blue)" stroke-dasharray="377" stroke-dashoffset="377" data-target="264"/>
+          </svg>
+          <div class="progress-ring-text">
+            <div class="progress-ring-value" data-target="30">0%</div>
+            <div class="progress-ring-label">调研中</div>
+          </div>
+        </div>
+        <h4>AI 测评工具前期研究</h4>
+        <p>尝试用AI工具辅助后续测评工作，目前处在调研和工具比对阶段</p>
+        <div class="milestone-list">
+          <div class="milestone"><span class="check">&#10003;</span> AI测评工具市场调研启动</div>
+          <div class="milestone"><span class="check">&#9675;</span> 工具功能对比与选型评估中</div>
+          <div class="milestone"><span class="check">&#9675;</span> 试点场景规划（待启动）</div>
+          <div class="milestone"><span class="check">&#9675;</span> 落地实施（待启动）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reflection -->
+  <div class="reflection">
+    <h3>上半年的我</h3>
+    <p>专项工作和日常交付不一样，它需要一点"长期主义"的耐心。上半年在做的这两件事，一个刚生根，一个还在播种，都是需要时间去看到更大的价值的。我乐意等，也乐意推。</p>
+  </div>
+</div>
+
+<!-- ============ SVG Gradient Defs ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="grad-pink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f093fb"/><stop offset="100%" stop-color="#f5576c"/>
+    </linearGradient>
+    <linearGradient id="grad-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4facfe"/><stop offset="100%" stop-color="#00f2fe"/>
+    </linearGradient>
+    <linearGradient id="grad-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#667eea"/><stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+    <linearGradient id="grad-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#43e97b"/><stop offset="100%" stop-color="#38f9d7"/>
+    </linearGradient>
+    <linearGradient id="grad-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fa709a"/><stop offset="100%" stop-color="#fee140"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<script>
+/* ============ PARTICLES ============ */
+(function(){
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');
+  let W,H,particles=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+  window.addEventListener('resize',resize);resize();
+  class P{constructor(){this.reset()}
+    reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*2+0.5;this.dx=(Math.random()-0.5)*0.4;this.dy=(Math.random()-0.5)*0.4;this.o=Math.random()*0.4+0.1}
+    update(){this.x+=this.dx;this.y+=this.dy;if(this.x<0||this.x>W)this.dx*=-1;if(this.y<0||this.y>H)this.dy*=-1}
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(167,139,250,${this.o})`;ctx.fill()}
+  }
+  for(let i=0;i<60;i++)particles.push(new P());
+  function loop(){ctx.clearRect(0,0,W,H);particles.forEach(p=>{p.update();p.draw()});
+    for(let i=0;i<particles.length;i++)for(let j=i+1;j<particles.length;j++){
+      let dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=`rgba(167,139,250,${0.08*(1-d/120)})`;ctx.stroke()}
+    }
+    requestAnimationFrame(loop)}
+  loop()
+})();
+
+/* ============ RIPPLE EFFECT ============ */
+document.addEventListener('click',function(e){
+  const r=document.createElement('div');r.className='ripple';
+  r.style.left=e.clientX-25+'px';r.style.top=e.clientY-25+'px';
+  r.style.width='50px';r.style.height='50px';
+  document.body.appendChild(r);setTimeout(()=>r.remove(),600);
+});
+
+/* ============ PAGE NAVIGATION ============ */
+let currentPage='landing';
+function showDetail(id){
+  const landing=document.getElementById('landing');
+  landing.classList.add('hidden');
+  setTimeout(()=>{
+    landing.style.display='none';
+    document.querySelectorAll('.detail-page').forEach(p=>{p.style.display='none';p.classList.remove('active')});
+    const page=document.getElementById(id);
+    page.style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(()=>{page.classList.add('active');currentPage=id;animatePage(id)},100);
+  },400);
+}
+function goBack(){
+  const page=document.querySelector('.detail-page.active');
+  if(page){page.classList.remove('active');page.style.display='none'}
+  const landing=document.getElementById('landing');
+  landing.style.display='flex';
+  setTimeout(()=>{landing.classList.remove('hidden');currentPage='landing'},50);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ ANIMATED COUNTERS ============ */
+function animateCounters(container){
+  container.querySelectorAll('.kpi-value').forEach((el,i)=>{
+    const target=parseInt(el.dataset.target)||0;
+    const suffix=el.dataset.suffix||'';
+    let current=0;
+    const duration=1200;
+    const start=performance.now();
+    setTimeout(()=>{
+      function tick(now){
+        const progress=Math.min((now-start)/duration,1);
+        const eased=1-Math.pow(1-progress,3);
+        current=Math.round(eased*target);
+        el.textContent=current+suffix;
+        if(progress<1)requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    },i*150);
+  });
+}
+
+/* ============ PIE CHART ============ */
+function drawPieChart(){
+  const svg=document.getElementById('pie-svg');
+  if(!svg)return;
+  const data=[
+    {label:'入职',value:5,color:'#43e97b'},
+    {label:'TDO',value:4,color:'#667eea'},
+    {label:'需求暂停',value:2,color:'#4facfe'},
+    {label:'待入职',value:1,color:'#f093fb'}
+  ];
+  const total=data.reduce((s,d)=>s+d.value,0);
+  const cx=160,cy=150,r=110;
+  let html='';
+  let startAngle=-Math.PI/2;
+  data.forEach((d,i)=>{
+    const pct=d.value/total;
+    const angle=pct*Math.PI*2;
+    const endAngle=startAngle+angle;
+    const largeArc=angle>Math.PI?1:0;
+    const x1=cx+r*Math.cos(startAngle);
+    const y1=cy+r*Math.sin(startAngle);
+    const x2=cx+r*Math.cos(endAngle);
+    const y2=cy+r*Math.sin(endAngle);
+    const midAngle=startAngle+angle/2;
+    const labelR=r+30;
+    const lx=cx+labelR*Math.cos(midAngle);
+    const ly=cy+labelR*Math.sin(midAngle);
+    const pctText=Math.round(pct*100)+'%';
+    html+=`<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${largeArc},1 ${x2},${y2} Z" fill="${d.color}" opacity="0" class="pie-slice" style="transition:opacity 0.6s ease, transform 0.6s ease;transform-origin:${cx}px ${cy}px"/>`;
+    html+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="12" font-weight="600" opacity="0" class="pie-label">${d.label} ${d.value}人 (${pctText})</text>`;
+    startAngle=endAngle;
+  });
+  // Center circle for donut effect
+  html+=`<circle cx="${cx}" cy="${cy}" r="50" fill="#0a0e27"/>`;
+  html+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">${total}</text>`;
+  html+=`<text x="${cx}" y="${cy+14}" text-anchor="middle" fill="#94a3b8" font-size="11">总计人数</text>`;
+  svg.innerHTML=html;
+  setTimeout(()=>{
+    svg.querySelectorAll('.pie-slice').forEach((slice,i)=>{
+      setTimeout(()=>{slice.style.opacity='0.9'},i*200);
+    });
+    svg.querySelectorAll('.pie-label').forEach((lbl,i)=>{
+      setTimeout(()=>{lbl.style.opacity='1'},600+i*200);
+    });
+  },300);
+}
+
+/* ============ TDO DONUT ============ */
+function drawTDODonut(){
+  const svg=document.getElementById('tdo-donut-svg');
+  if(!svg)return;
+  const data=[
+    {label:'海外销售',value:2,color:'#667eea'},
+    {label:'海外商务',value:1,color:'#4facfe'},
+    {label:'KOL运营',value:1,color:'#f093fb'}
+  ];
+  const total=data.reduce((s,d)=>s+d.value,0);
+  const cx=200,cy=120,r=80,strokeW=30;
+  const circumference=2*Math.PI*r;
+  let offset=0;
+  let html=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="${strokeW}"/>`;
+  data.forEach((d,i)=>{
+    const pct=d.value/total;
+    const dashLen=circumference*pct;
+    const gapLen=circumference-dashLen;
+    const delay=i*0.3;
+    html+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${d.color}" stroke-width="${strokeW}" 
+      stroke-dasharray="0 ${circumference}" stroke-dashoffset="-${offset}" 
+      class="donut-segment" data-dash="${dashLen}" data-gap="${gapLen}" 
+      transform="rotate(-90 ${cx} ${cy})" style="transition-delay:${delay}s"/>`;
+    // Legend
+    const ly=220+i*28;
+    html+=`<rect x="60" y="${ly-6}" width="12" height="12" rx="3" fill="${d.color}" opacity="0"/>`;
+    html+=`<text x="80" y="${ly}" fill="#94a3b8" font-size="13" opacity="0" class="donut-legend">${d.label}</text>`;
+    html+=`<text x="300" y="${ly}" fill="#fff" font-size="14" font-weight="700" text-anchor="end" opacity="0" class="donut-legend">${d.value}人 (${Math.round(pct*100)}%)</text>`;
+    offset+=dashLen;
+  });
+  // Center text
+  html+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" class="donut-center-text">${total}</text>`;
+  html+=`<text x="${cx}" y="${cy+14}" text-anchor="middle" class="donut-center-sub">TDO总人数</text>`;
+  svg.innerHTML=html;
+  setTimeout(()=>{
+    svg.querySelectorAll('.donut-segment').forEach(seg=>{
+      seg.setAttribute('stroke-dasharray',`${seg.dataset.dash} ${seg.dataset.gap}`);
+    });
+    svg.querySelectorAll('.donut-legend').forEach((el,i)=>{
+      setTimeout(()=>el.setAttribute('opacity','1'),800+i*150);
+    });
+  },500);
+}
+
+/* ============ CENTER CARDS ============ */
+function drawCenterCards(){
+  const container=document.getElementById('center-cards');
+  if(!container)return;
+  const centers=[
+    {name:'国际销售中心',color:'#667eea',icon:'&#127758;'},
+    {name:'全球市场中心',color:'#4facfe',icon:'&#127760;'},
+    {name:'物联研发中心',color:'#43e97b',icon:'&#128187;'},
+    {name:'线上业务中心',color:'#fa709a',icon:'&#128241;'},
+    {name:'中国区线下业务',color:'#f093fb',icon:'&#127970;'},
+    {name:'终端体验中心',color:'#fee140',icon:'&#128736;'}
+  ];
+  let html='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px">';
+  centers.forEach((c,i)=>{
+    html+=`<div class="center-card" style="opacity:0;transform:translateY(20px);transition:all 0.5s ease ${i*0.15}s;background:linear-gradient(135deg,${c.color}15,${c.color}08);border:1px solid ${c.color}30;border-radius:16px;padding:28px 20px;text-align:center">
+      <div style="font-size:32px;margin-bottom:12px">${c.icon}</div>
+      <div style="font-size:15px;font-weight:700;color:#fff">${c.name}</div>
+    </div>`;
+  });
+  html+='</div>';
+  container.innerHTML=html;
+  setTimeout(()=>{
+    container.querySelectorAll('.center-card').forEach(card=>{
+      card.style.opacity='1';
+      card.style.transform='translateY(0)';
+    });
+  },200);
+}
+
+/* ============ PAGE ANIMATION ORCHESTRATOR ============ */
+function animatePage(id){
+  if(id==='page-recruit'){
+    const kpis=document.getElementById('recruit-kpis');
+    if(kpis)animateCounters(kpis);
+    setTimeout(drawPieChart,300);
+    setTimeout(drawTDODonut,500);
+    setTimeout(drawCenterCards,700);
+    setTimeout(()=>{
+      document.querySelectorAll('.metric-bar').forEach((bar,i)=>{
+        setTimeout(()=>{bar.style.transition='width 1.2s cubic-bezier(0.23,1,0.32,1)';bar.style.width=bar.dataset.w},i*200);
+      });
+    },900);
+  }else if(id==='page-window'){
+    document.querySelectorAll('#page-window .kpi-row').forEach(r=>animateCounters(r));
+  }else if(id==='page-special'){
+    // Progress rings
+    const ring1=document.querySelector('#proj1 .progress-ring-fg');
+    if(ring1){ring1.style.strokeDashoffset='0'}
+    const ring2=document.querySelector('#proj2 .progress-ring-fg');
+    if(ring2){ring2.style.strokeDashoffset='264'}
+    document.querySelectorAll('.progress-ring-value').forEach(el=>{
+      const target=parseInt(el.dataset.target)||0;
+      let current=0;const duration=2000;const start=performance.now();
+      function tick(now){
+        const progress=Math.min((now-start)/duration,1);
+        const eased=1-Math.pow(1-progress,3);
+        current=Math.round(eased*target);
+        el.textContent=current+'%';
+        if(progress<1)requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+}
+
+/* ============ MOUSE PARALLAX ============ */
+document.addEventListener('mousemove',function(e){
+  const x=(e.clientX/window.innerWidth-0.5)*2;
+  const y=(e.clientY/window.innerHeight-0.5)*2;
+  document.querySelectorAll('.bg-blob').forEach((blob,i)=>{
+    const speed=(i+1)*8;
+    blob.style.transform=`translate(${x*speed}px,${y*speed}px)`;
+  });
+});
+
+/* ============ WATERMARK TEXT ============ */
+(function(){
+  const wm=document.querySelector('.watermark-inner');
+  if(!wm)return;
+  let html='';
+  for(let i=0;i<200;i++){
+    html+='<span style="position:absolute;top:'+Math.random()*200+'%;left:'+Math.random()*200+'%;font-size:14px;color:rgba(255,255,255,0.6);transform:rotate(-25deg)">@刘导不导了</span>';
+  }
+  wm.innerHTML=html;
+})();
+
+/* ============ SCROLL REVEAL ============ */
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity='1';
+      entry.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.section-block,.ai-insight,.reflection,.chart-box,.progress-card,.reason-card').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(30px)';
+  el.style.transition='opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
